@@ -3901,7 +3901,7 @@ int btrfs_chunk_alloc(struct btrfs_trans_handle *trans, u64 flags,
 	bool should_alloc = false;
 	bool from_extent_allocation = false;
 	int ret = 0;
-
+	printk("i am btrfs_chunk_alloc");
 	if (force == CHUNK_ALLOC_FORCE_FOR_EXTENT) {
 		from_extent_allocation = true;
 		force = CHUNK_ALLOC_FORCE;

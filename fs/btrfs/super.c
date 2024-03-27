@@ -1444,7 +1444,7 @@ static struct dentry *btrfs_mount_root(struct file_system_type *fs_type,
 	void *new_sec_opts = NULL;
 	fmode_t mode = FMODE_READ;
 	int error = 0;
-
+	printk("btrfs_mount_root sungjin222233334444");
 	if (!(flags & SB_RDONLY))
 		mode |= FMODE_WRITE;
 
@@ -1566,7 +1566,7 @@ error_sec_opts:
  */
 static struct dentry *btrfs_mount(struct file_system_type *fs_type, int flags,
 		const char *device_name, void *data)
-{
+{	
 	struct vfsmount *mnt_root;
 	struct dentry *root;
 	char *subvol_name = NULL;
@@ -1579,7 +1579,7 @@ static struct dentry *btrfs_mount(struct file_system_type *fs_type, int flags,
 		kfree(subvol_name);
 		return ERR_PTR(error);
 	}
-
+	printk("btrfs_mount sungjin");
 	/* mount device's root (/) */
 	mnt_root = vfs_kern_mount(&btrfs_root_fs_type, flags, device_name, data);
 	if (PTR_ERR_OR_ZERO(mnt_root) == -EBUSY) {
@@ -2533,7 +2533,7 @@ static int __init init_btrfs_fs(void)
 {
 	int ret;
 	int i;
-
+	printk("init_btrfs_fs sungjin");
 	for (i = 0; i < ARRAY_SIZE(mod_init_seq); i++) {
 		ASSERT(!mod_init_result[i]);
 		ret = mod_init_seq[i].init_func();
