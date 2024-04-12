@@ -1373,7 +1373,7 @@ long do_sys_open(int dfd, const char __user *filename, int flags, umode_t mode)
 }
 
 
-SYSCALL_DEFINE3(sungjin1, const char __user *, filename, int, flags)
+SYSCALL_DEFINE2(sungjin1, const char __user *, filename, int, flags)
 {
 	printk("hello i am sungjin1 sysctem call");	
 	return 0;
