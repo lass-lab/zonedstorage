@@ -154,6 +154,10 @@ static int nvme_zone_parse_entry(struct nvme_ns *ns,
 				 void *data)
 {
 	struct blk_zone zone = { };
+	if((entry->zt & 0xf) == NVME_ZONE_TYPE_CONVENTIONAL){
+		zone.type = BLK_ZONE_TYPE_CONVENTIONAL;
+		goto ok;
+	}
 
 	if ((entry->zt & 0xf) != NVME_ZONE_TYPE_SEQWRITE_REQ) {
 		dev_err(ns->ctrl->device, "invalid zone type %#x\n",
@@ -162,6 +166,7 @@ static int nvme_zone_parse_entry(struct nvme_ns *ns,
 	}
 
 	zone.type = BLK_ZONE_TYPE_SEQWRITE_REQ;
+ok:
 	zone.cond = entry->zs >> 4;
 	zone.len = ns->zsze;
 	zone.capacity = nvme_lba_to_sect(ns, le64_to_cpu(entry->zcap));
