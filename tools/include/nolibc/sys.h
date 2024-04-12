@@ -832,6 +832,19 @@ int mount(const char *src, const char *tgt,
 }
 
 
+static __attribute__((unused))
+int sys_sungjin1(const char *path, int flags)
+{
+	return my_syscall2(__NR_sungjin,path,flags);
+// #ifdef __NR_openat
+// 	return my_syscall4(__NR_openat, AT_FDCWD, path, flags, mode);
+// #elif defined(__NR_open)
+// 	return my_syscall3(__NR_open, path, flags, mode);
+// #else
+// #error Neither __NR_openat nor __NR_open defined, cannot implement sys_open()
+// #endif
+}
+
 /*
  * int open(const char *path, int flags[, mode_t mode]);
  */
