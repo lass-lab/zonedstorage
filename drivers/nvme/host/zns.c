@@ -154,6 +154,7 @@ static int nvme_zone_parse_entry(struct nvme_ns *ns,
 				 void *data)
 {
 	struct blk_zone zone = { };
+	printk("entry->zt %lu\n",entry->zt);
 	if((entry->zt & 0xf) == NVME_ZONE_TYPE_CONVENTIONAL){
 		zone.type = BLK_ZONE_TYPE_CONVENTIONAL;
 		goto ok;
