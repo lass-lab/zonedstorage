@@ -28,6 +28,12 @@ static struct kmem_cache *victim_entry_slab;
 static unsigned int count_bits(const unsigned long *addr,
 				unsigned int offset, unsigned int len);
 
+// static int sungjin_thread_func(void * data){
+// 	struct f2fs_sb_info* sbi = data;
+// 	struct f2fs_gc_kthread * gc_th = sbi->gc_thread;
+
+// }
+
 static int gc_thread_func(void *data)
 {
 	struct f2fs_sb_info *sbi = data;

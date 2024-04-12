@@ -1373,6 +1373,13 @@ long do_sys_open(int dfd, const char __user *filename, int flags, umode_t mode)
 }
 
 
+SYSCALL_DEFINE3(sungjin1, const char __user *, filename, int, flags)
+{
+	printk("hello i am sungjin1 sysctem call");	
+	return 0;
+}
+
+
 SYSCALL_DEFINE3(open, const char __user *, filename, int, flags, umode_t, mode)
 {
 	if (force_o_largefile())
@@ -1481,6 +1488,7 @@ EXPORT_SYMBOL(filp_close);
  * releasing the fd. This ensures that one clone task can't release
  * an fd while another clone is opening it.
  */
+
 SYSCALL_DEFINE1(close, unsigned int, fd)
 {
 	int retval = close_fd(fd);
