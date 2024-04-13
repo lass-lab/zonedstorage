@@ -1378,15 +1378,15 @@ SYSCALL_DEFINE2(sungjin1, int, fd, int, flags)
 	printk("hello i am sungjin1 sysctem call");	
 	
 	struct files_struct *files = current->files;
-	struct file* filep;
+	struct file* filep = NULL;
 
 	// 2. check my file operations
-	spin_lock(&files->file_lock);
-	filep = sungjin1_pick_file(fd);
-	spin_unlock(&files->file_lock);
+	// spin_lock(&files->file_lock);
+	// filep = sungjin1_pick_file(fd);
+	// spin_unlock(&files->file_lock);
 
 	// 3. if exists, call it
-	if(filep->f_op->sungjin1){
+	if(filep &&filep->f_op &&filep->f_op->sungjin1){
 		printk("fs sungjin1 exists!\n");
 		filep->f_op->sungjin1(filep,flags);
 	}else{
