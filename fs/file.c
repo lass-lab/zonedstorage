@@ -634,7 +634,7 @@ EXPORT_SYMBOL(fd_install);
  *
  * Returns: The file associated with @fd (NULL if @fd is not open)
  */
-static struct file *pick_file(struct files_struct *files, unsigned fd)
+struct file *pick_file(struct files_struct *files, unsigned fd)
 {
 	struct fdtable *fdt = files_fdtable(files);
 	struct file *file;
@@ -650,6 +650,7 @@ static struct file *pick_file(struct files_struct *files, unsigned fd)
 	}
 	return file;
 }
+EXPORT_SYMBOL(pick_file);
 
 int close_fd(unsigned fd)
 {
