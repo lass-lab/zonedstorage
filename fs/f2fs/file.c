@@ -4908,9 +4908,10 @@ long f2fs_compat_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 }
 #endif
 
-// static int f2fs_sungjin1(struct file* filp,int flags){
-// 	return 0;
-// }
+static int f2fs_sungjin1(int flags,struct file* filp,int flags2){
+	printk("hello i am f2fs_sungjin1! %d %d",flags,flags2);
+	return 0;
+}
 
 const struct file_operations f2fs_file_operations = {
 	.llseek		= f2fs_llseek,
@@ -4922,6 +4923,7 @@ const struct file_operations f2fs_file_operations = {
 	.mmap		= f2fs_file_mmap,
 	.flush		= f2fs_file_flush,
 	.fsync		= f2fs_sync_file,
+	.fasync = f2fs_sungjin1,
 	.fallocate	= f2fs_fallocate,
 	.unlocked_ioctl	= f2fs_ioctl,
 #ifdef CONFIG_COMPAT

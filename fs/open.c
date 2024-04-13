@@ -1382,9 +1382,9 @@ SYSCALL_DEFINE2(sungjin1, int, fd, int, flags)
 
 
 
-	if(filep &&filep->f_op ){
-		printk("fs fop!\n");
-		// filep->f_op->sungjin1(filep,flags);
+	if(filep &&filep->f_op && filep->f_op->fasync){
+		printk("filep->f_op->fasync!\n");
+		filep->f_op->fasync(flags,filep,flags);
 	}else{
 		printk("fs sungjin1 no exists!\n");
 	}
