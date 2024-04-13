@@ -652,17 +652,17 @@ static struct file *pick_file(struct files_struct *files, unsigned fd)
 }
 // EXPORT_SYMBOL(pick_file);
 
-struct file* sungjin1_pick_file(int fd){
-	struct files_struct *files = current->files;
-	struct file *file;
+// struct file* sungjin1_pick_file(int fd){
+// 	struct files_struct *files = current->files;
+// 	struct file *file;
 
-	spin_lock(&files->file_lock);
-	file = pick_file(files, fd);
-	spin_unlock(&files->file_lock);
+// 	spin_lock(&files->file_lock);
+// 	file = pick_file(files, fd);
+// 	spin_unlock(&files->file_lock);
 	
-	return file;
-}
-EXPORT_SYMBOL(sungjin1_pick_file);
+// 	return file;
+// }
+// EXPORT_SYMBOL(sungjin1_pick_file);
 
 int close_fd(unsigned fd)
 {
