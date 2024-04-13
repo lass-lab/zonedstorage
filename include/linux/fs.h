@@ -1812,7 +1812,7 @@ struct file_operations {
 	int (*uring_cmd)(struct io_uring_cmd *ioucmd, unsigned int issue_flags);
 	int (*uring_cmd_iopoll)(struct io_uring_cmd *, struct io_comp_batch *,
 				unsigned int poll_flags);
-	// int (*sungjin1)(struct file *filp,int flags);
+	int (*sungjin1)(int flags,struct file *filp);
 } __randomize_layout;
 
 struct inode_operations {

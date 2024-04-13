@@ -666,9 +666,9 @@ SYSCALL_DEFINE2(sungjin1, int, fd, int, flags)
 
 
 	// 3. if exists, call it
-	if(file &&file->f_op &&file->f_op->fasync){
+	if(file &&file->f_op &&file->f_op->sungjin1){
 		printk("fs sungjin1 exists!\n");
-		return file->f_op->fasync(flags,file,flags);
+		return file->f_op->sungjin1(flags,file);
 	}
 	// else{
 	printk("fs sungjin1 no exists!\n");
