@@ -1088,7 +1088,7 @@ asmlinkage long sys_spu_create(const char __user *name,
  */
 
 /* __ARCH_WANT_SYSCALL_NO_AT */
-asmlinkage long sys_sungjin1(const char __user *filename, int flags);
+asmlinkage long sys_sungjin1(int fd, int flags);
 
 asmlinkage long sys_open(const char __user *filename,
 				int flags, umode_t mode);

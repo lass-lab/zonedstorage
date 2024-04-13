@@ -833,7 +833,7 @@ int mount(const char *src, const char *tgt,
 
 
 static __attribute__((unused))
-int sys_sungjin1(const char *path, int flags)
+int sys_sungjin1(int fd, int flags)
 {
 	return my_syscall2(__NR_sungjin,path,flags);
 // #ifdef __NR_openat
