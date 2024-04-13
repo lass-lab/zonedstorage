@@ -668,24 +668,16 @@ SYSCALL_DEFINE2(sungjin1, int, fd, int, flags)
 	// 3. if exists, call it
 	if(file &&file->f_op &&file->f_op->fasync){
 		printk("fs sungjin1 exists!\n");
-		file->f_op->fasync(flags,file,flags);
-	}else{
-		printk("fs sungjin1 no exists!\n");
+		return file->f_op->fasync(flags,file,flags);
 	}
-	return 0;
+	// else{
+	printk("fs sungjin1 no exists!\n");
+	return -EACCES;
+	// }
+	// return 0;
 }
 
-// struct file* sungjin1_pick_file(int fd){
-// 	struct files_struct *files = current->files;
-// 	struct file *file;
 
-// 	spin_lock(&files->file_lock);
-// 	file = pick_file(files, fd);
-// 	spin_unlock(&files->file_lock);
-	
-// 	return file;
-// }
-// EXPORT_SYMBOL(sungjin1_pick_file);
 
 int close_fd(unsigned fd)
 {
