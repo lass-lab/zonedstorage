@@ -4908,9 +4908,9 @@ long f2fs_compat_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 }
 #endif
 
-static int f2fs_sungjin1(struct file* filp,int flags){
-	return 0;
-}
+// static int f2fs_sungjin1(struct file* filp,int flags){
+// 	return 0;
+// }
 
 const struct file_operations f2fs_file_operations = {
 	.llseek		= f2fs_llseek,
