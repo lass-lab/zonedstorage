@@ -1377,17 +1377,17 @@ SYSCALL_DEFINE2(sungjin1, int, fd, int, flags)
 {
 	printk("hello i am sungjin1 sysctem call");	
 	
-	// struct files_struct *files = current->files;
-	// struct file* filep = NULL;
+	struct files_struct *files = current->files;
+	struct file* filep = NULL;
 
 
 
-	// if(filep &&filep->f_op &&filep->f_op->sungjin1){
-	// 	printk("fs sungjin1 exists!\n");
-	// 	filep->f_op->sungjin1(filep,flags);
-	// }else{
-	// 	printk("fs sungjin1 no exists!\n");
-	// }
+	if(filep &&filep->f_op ){
+		printk("fs fop!\n");
+		// filep->f_op->sungjin1(filep,flags);
+	}else{
+		printk("fs sungjin1 no exists!\n");
+	}
 	return 0;
 }
 
