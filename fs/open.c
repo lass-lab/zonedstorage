@@ -1373,26 +1373,6 @@ long do_sys_open(int dfd, const char __user *filename, int flags, umode_t mode)
 }
 
 
-SYSCALL_DEFINE2(sungjin1, int, fd, int, flags)
-{
-	printk("hello i am sungjin1 sysctem call");	
-	
-	// struct files_struct *files = current->files;
-	struct file* filep = NULL;
-
-	// 2. check my file operations
-	// filep = sungjin1_pick_file(fd);
-
-
-	// 3. if exists, call it
-	if(filep &&filep->f_op &&filep->f_op->fasync){
-		printk("fs sungjin1 exists!\n");
-		filep->f_op->fasync(flags,filep,flags);
-	}else{
-		printk("fs sungjin1 no exists!\n");
-	}
-	return 0;
-}
 
 
 SYSCALL_DEFINE3(open, const char __user *, filename, int, flags, umode_t, mode)

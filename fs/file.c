@@ -652,6 +652,29 @@ static struct file *pick_file(struct files_struct *files, unsigned fd)
 }
 // EXPORT_SYMBOL(pick_file);
 
+
+SYSCALL_DEFINE2(sungjin1, int, fd, int, flags)
+{
+	printk("hello i am sungjin1 sysctem call");	
+	
+	struct files_struct *files = current->files;
+	struct file *file;
+
+	spin_lock(&files->file_lock);
+	file = pick_file(files, fd);
+	spin_unlock(&files->file_lock);
+
+
+	// 3. if exists, call it
+	if(file &&file->f_op &&file->f_op->fasync){
+		printk("fs sungjin1 exists!\n");
+		filep->f_op->fasync(flags,file,flags);
+	}else{
+		printk("fs sungjin1 no exists!\n");
+	}
+	return 0;
+}
+
 // struct file* sungjin1_pick_file(int fd){
 // 	struct files_struct *files = current->files;
 // 	struct file *file;
