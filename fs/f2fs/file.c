@@ -4923,7 +4923,7 @@ const struct file_operations f2fs_file_operations = {
 	.mmap		= f2fs_file_mmap,
 	.flush		= f2fs_file_flush,
 	.fsync		= f2fs_sync_file,
-	.fasync = f2fs_sungjin1,
+	// .fasync = f2fs_sungjin1,
 	.fallocate	= f2fs_fallocate,
 	.unlocked_ioctl	= f2fs_ioctl,
 #ifdef CONFIG_COMPAT
